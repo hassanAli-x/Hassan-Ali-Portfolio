@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Hassan Ali</title>
+  <meta name="description" content="Resume of Hassan Ali — Computer Science student, Full-Stack and AI Developer." />
+  <meta name="theme-color" content="#4B1015" />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Resume — Hassan Ali" />
+  <meta property="og:description" content="Resume of Hassan Ali — Computer Science student, Full-Stack and AI Developer." />
+  <meta property="og:image" content="public/images/hassan.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@144,800,100,1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .resume-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .pdf-frame {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px;
+    }
+    .pdf-frame iframe {
+      width: 100%;
+      height: 78vh;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .pdf-frame iframe {
+        height: 62vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">HA</span>
+        <span>Hassan<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" class="active">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="talk-link" href="mailto:hassanalics.x@gmail.com">Let’s Talk ↗</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.html" class="active">Resume</a>
+    <a href="contact.html">Contact</a>
+    <a href="mailto:hassanalics.x@gmail.com" class="drawer-talk">Let’s Talk ↗</a>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="resume-header">
+        <div>
+          <p class="eyebrow">Curriculum vitae</p>
+          <h1 class="page-title">My Resume.</h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="public/Hassan_Ali_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Open in New Tab</a>
+          <a href="public/Hassan_Ali_Resume.pdf" download="Hassan_Ali_Resume.pdf" class="btn btn-primary">Download PDF</a>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="pdf-frame">
+        <iframe src="public/Hassan_Ali_Resume.pdf" title="Hassan Ali Resume"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hassan Ali — Lahore, Pakistan</span>
+      <div class="footer-links">
+        <a href="https://github.com/hassanAli-x" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-x/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hassanalics.x@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="nav.js" defer></script>
+</body>
+</html>

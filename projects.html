@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Hassan Ali</title>
+  <meta name="description" content="Full-stack MERN applications, AI computer-vision pipelines, and mobile projects by Hassan Ali." />
+  <meta name="theme-color" content="#4B1015" />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Projects — Hassan Ali" />
+  <meta property="og:description" content="Full-stack MERN applications and AI computer-vision pipelines by Hassan Ali." />
+  <meta property="og:image" content="public/images/hassan.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@144,800,100,1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--page);
+      border-color: var(--ink);
+    }
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .project-role {
+      color: var(--apricot);
+    }
+    .project-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .project-tagline {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .highlights li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .render-note {
+      font-size: 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(217, 84, 30, 0.12);
+    }
+    .project-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gallery-main {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .gallery-main:hover img {
+      transform: scale(1.02);
+    }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .gallery-thumb {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+    .gallery-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(18, 4, 6, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">HA</span>
+        <span>Hassan<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="active">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="talk-link" href="mailto:hassanalics.x@gmail.com">Let’s Talk ↗</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="projects.html" class="active">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+    <a href="mailto:hassanalics.x@gmail.com" class="drawer-talk">Let’s Talk ↗</a>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <p class="eyebrow">Selected work</p>
+      <h1 class="page-title">Built to ship.</h1>
+      <p class="page-lead">
+        Full-stack MERN platforms, Python AI &amp; computer-vision pipelines, and mobile applications.
+      </p>
+
+      <hr class="divider" />
+
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects (4)</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI &amp; Vision (1)</button>
+        <button type="button" class="filter-btn" data-filter="mern">Full-Stack &amp; MERN (3)</button>
+      </div>
+
+      <div class="grid-2" id="projectGrid">
+        <!-- Digital Closet -->
+        <article class="card-box dark-card" data-cat="ai">
+          <div class="gallery" data-project="Digital Closet">
+            <div class="gallery-main"><img src="public/projects/closet-1.jpg" alt="Digital Closet screenshot 1" loading="lazy" /></div>
+            <div class="gallery-thumbs">
+              <button type="button" class="gallery-thumb active" data-src="public/projects/closet-1.jpg"><img src="public/projects/closet-1.jpg" alt="Digital Closet thumb 1" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/closet-2.jpg"><img src="public/projects/closet-2.jpg" alt="Digital Closet thumb 2" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/closet-3.jpg"><img src="public/projects/closet-3.jpg" alt="Digital Closet thumb 3" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/closet-4.jpg"><img src="public/projects/closet-4.jpg" alt="Digital Closet thumb 4" /></button>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-role">Full-Stack &amp; AI</span>
+            <span class="muted">2026</span>
+          </div>
+          <h2 class="project-title">Digital Closet</h2>
+          <p class="project-tagline">Turn outfit photos into a clean, searchable digital wardrobe.</p>
+          <p class="muted">
+            Full-stack AI web app that turns uploaded photos into individually cut-out clothing items, auto-tagged with name, color, and description via a FastAPI + PyTorch vision pipeline.
+          </p>
+          <ul class="highlights">
+            <li>Multi-photo drag-and-drop upload with automatic item detection &amp; cutout</li>
+            <li>SegFormer semantic segmentation for outfits + U2Net for flat-lays</li>
+            <li>Gemini API auto-tagging with rate-limit retries &amp; model fallback</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MongoDB Atlas</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">PyTorch</span>
+            <span class="chip">YOLOv8</span>
+            <span class="chip">Gemini API</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://wardrobe-3d-delta.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+            <a href="https://github.com/hassanAli-x/wardrobe-3d" target="_blank" rel="noopener" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.35)">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Campus Mart -->
+        <article class="card-box" data-cat="mern">
+          <div class="gallery" data-project="Campus Mart">
+            <div class="gallery-main"><img src="public/projects/campus-1.jpg" alt="Campus Mart screenshot 1" loading="lazy" /></div>
+            <div class="gallery-thumbs">
+              <button type="button" class="gallery-thumb active" data-src="public/projects/campus-1.jpg"><img src="public/projects/campus-1.jpg" alt="Campus Mart thumb 1" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/campus-2.jpg"><img src="public/projects/campus-2.jpg" alt="Campus Mart thumb 2" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/campus-3.jpg"><img src="public/projects/campus-3.jpg" alt="Campus Mart thumb 3" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/campus-4.jpg"><img src="public/projects/campus-4.jpg" alt="Campus Mart thumb 4" /></button>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-role">Full-Stack Web</span>
+            <span class="muted">2026</span>
+          </div>
+          <h2 class="project-title">Campus Mart</h2>
+          <p class="project-tagline">UMT student marketplace for buying and selling on campus.</p>
+          <p class="muted">
+            A dedicated student marketplace tailored for the UMT community to list, discover, and trade textbooks, electronics, and campus essentials cleanly.
+          </p>
+          <ul class="highlights">
+            <li>Clean listing flow with category browsing and search</li>
+            <li>Built for fast campus-level discovery and student-to-student deals</li>
+            <li>Deployed live on Vercel for instant access</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Full-Stack</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">Tailwind CSS</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://umt-campus-mart.vercel.app/" target="_blank" rel="noopener" class="btn btn-dark">Live Demo</a>
+            <a href="https://github.com/hassanAli-x/umt-campus-mart" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Arcano -->
+        <article class="card-box" data-cat="mern">
+          <div class="gallery" data-project="Arcano">
+            <div class="gallery-main"><img src="public/projects/arcano-1.jpg" alt="Arcano screenshot 1" loading="lazy" /></div>
+            <div class="gallery-thumbs">
+              <button type="button" class="gallery-thumb active" data-src="public/projects/arcano-1.jpg"><img src="public/projects/arcano-1.jpg" alt="Arcano thumb 1" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/arcano-2.jpg"><img src="public/projects/arcano-2.jpg" alt="Arcano thumb 2" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/arcano-3.jpg"><img src="public/projects/arcano-3.jpg" alt="Arcano thumb 3" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/arcano-4.jpg"><img src="public/projects/arcano-4.jpg" alt="Arcano thumb 4" /></button>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-role">MERN Stack</span>
+            <span class="muted">2026</span>
+          </div>
+          <h2 class="project-title">Arcano</h2>
+          <p class="project-tagline">Find your game. Book your spot.</p>
+          <p class="muted">
+            MERN-stack platform for discovering and booking indoor sports facilities across cricket, football, badminton, table tennis, and tennis with double-booking prevention.
+          </p>
+          <ul class="highlights">
+            <li>Live date-based slot availability and My Bookings dashboard</li>
+            <li>JWT authentication and server-side double-booking prevention</li>
+            <li>Admin panel to add/delete facilities with photo uploads</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Express</span>
+            <span class="chip">MongoDB Atlas</span>
+            <span class="chip">JWT</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/hassanAli-x/Arcano" target="_blank" rel="noopener" class="btn btn-dark">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- MovieFlix -->
+        <article class="card-box dark-card" data-cat="mern">
+          <div class="gallery" data-project="MovieFlix">
+            <div class="gallery-main"><img src="public/projects/movie-1.jpg" alt="MovieFlix screenshot 1" loading="lazy" /></div>
+            <div class="gallery-thumbs">
+              <button type="button" class="gallery-thumb active" data-src="public/projects/movie-1.jpg"><img src="public/projects/movie-1.jpg" alt="MovieFlix thumb 1" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/movie-2.jpg"><img src="public/projects/movie-2.jpg" alt="MovieFlix thumb 2" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/movie-3.jpg"><img src="public/projects/movie-3.jpg" alt="MovieFlix thumb 3" /></button>
+              <button type="button" class="gallery-thumb" data-src="public/projects/movie-4.jpg"><img src="public/projects/movie-4.jpg" alt="MovieFlix thumb 4" /></button>
+            </div>
+          </div>
+          <div class="project-meta">
+            <span class="project-role">MERN Stack</span>
+            <span class="muted">2026</span>
+          </div>
+          <h2 class="project-title">MovieFlix</h2>
+          <p class="project-tagline">Discover trending movies and save your favorites.</p>
+          <p class="muted">
+            Full-stack movie discovery app pulling live TMDB catalog data with infinite scroll, debounced search, JWT + bcrypt auth, Resend email verification, and MongoDB-synced favorites.
+          </p>
+          <ul class="highlights">
+            <li>Infinite scroll trending feed, Swiper.js carousel &amp; debounced search</li>
+            <li>Favorites persisted per account in MongoDB with protected routes</li>
+            <li>Email verification via Resend and hashed passwords with bcrypt</li>
+          </ul>
+          <p class="render-note">
+            Note: Backend runs on Render’s free tier — first request after inactivity may take 20–30s.
+          </p>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Swiper.js</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Resend</span>
+            <span class="chip">TMDB API</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://movie-flix-mern.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo</a>
+            <a href="https://github.com/hassanAli-x/Movie-Flix-Mern" target="_blank" rel="noopener" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.35)">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hassan Ali — Lahore, Pakistan</span>
+      <div class="footer-links">
+        <a href="https://github.com/hassanAli-x" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-x/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hassanalics.x@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <img id="lightboxImg" src="" alt="Project screenshot preview" />
+  </div>
+
+  <script src="nav.js" defer></script>
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projectGrid article');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = filter === 'all' || card.dataset.cat === filter ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery').forEach((gallery) => {
+      const mainImg = gallery.querySelector('.gallery-main img');
+      const thumbs = gallery.querySelectorAll('.gallery-thumb');
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          thumbs.forEach((t) => t.classList.remove('active'));
+          thumb.classList.add('active');
+          mainImg.src = thumb.dataset.src;
+        });
+      });
+
+      gallery.querySelector('.gallery-main').addEventListener('click', () => {
+        lightboxImg.src = mainImg.src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    };
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>

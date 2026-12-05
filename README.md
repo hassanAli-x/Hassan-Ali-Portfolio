@@ -1,91 +1,37 @@
 # Hassan Ali — Portfolio
 
-A modern, responsive portfolio website built with **React**, **Vite**, and **Tailwind CSS** to showcase projects, skills, and experience.
+Personal portfolio for **Hassan Ali** (BS Computer Science student at UMT Lahore & Intern at FlyRank AI), featuring an interactive Three.js 3D shipping-container depot hero and a multi-page static site with zero build step.
 
-## Features
+## Pages
 
-* Responsive, mobile-first design
-* Light and dark mode
-* Project showcase
-* Skills and technologies section
-* Resume page
-* Contact page
-* Clean, modern UI
+- `index.html` — Interactive 3D container-crane hero + scrollable overview (About, Recent Projects, Capabilities, Contact CTA)
+- `projects.html` — Full project showcase with category filters, 4-photo galleries, and lightbox preview
+- `about.html` — Profile, capabilities, technical stack, and experience/education
+- `resume.html` — Inline PDF viewer and download for `public/Hassan_Ali_Resume.pdf`
+- `contact.html` — Direct contact links, copy-email button, and FormSubmit contact form
 
 ## Tech Stack
 
-* React
-* Vite
-* Tailwind CSS
-* React Router
+- HTML5, CSS3 (`styles.css`), Vanilla JavaScript (`nav.js`)
+- [Three.js 0.160.0](https://threejs.org/) via ES module import map
+- Fonts: **Fraunces** + **Schibsted Grotesk** (Google Fonts)
 
-## Getting Started
+## Local Preview
 
-Clone the repository and install the dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
+Serve the root directory with any static HTTP server:
 
 ```bash
-npm run dev
+python3 -m http.server 4173
 ```
 
-Open your browser and visit:
-
-```
-http://localhost:5173
-```
-
-## Production Build
-
-Create an optimized production build:
+Or:
 
 ```bash
-npm run build
+npx serve .
 ```
 
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── layout/
-│   ├── sections/
-│   └── ui/
-├── context/
-├── data/
-├── pages/
-├── App.jsx
-└── main.jsx
-```
-
-## Customization
-
-You can easily personalize the portfolio by updating the files inside the `src/data/` directory with your own:
-
-* Projects
-* Skills
-* Experience
-* Personal information
-* Social links
+Then open `http://localhost:4173` in your browser.
 
 ## Deployment
 
-This project can be deployed to any static hosting platform, including:
-
-* Vercel
-* Netlify
-* GitHub Pages
-
-## License
-
-This project is intended for personal portfolio use.
+Configured in `vercel.json` for direct static deployment on Vercel with `cleanUrls: true` and no build step.

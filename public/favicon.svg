@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0E1116"/>
-  <text x="16" y="21" font-family="monospace" font-size="15" fill="#00C896" text-anchor="middle">&gt;_</text>
+  <rect width="32" height="32" rx="7" fill="#4B1015"/>
+  <!-- Isometric 3D shipping container -->
+  <polygon points="16,5 26,10.5 16,16 6,10.5" fill="#F7B37C"/>
+  <polygon points="6,10.5 16,16 16,27 6,21.5" fill="#D98B52"/>
+  <polygon points="26,10.5 16,16 16,27 26,21.5" fill="#1AD4FF"/>
+  <!-- Corrugation ribs on left face -->
+  <line x1="9.3" y1="13" x2="9.3" y2="22.5" stroke="#4B1015" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="12.6" y1="14.8" x2="12.6" y2="24.3" stroke="#4B1015" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Crane hook line -->
+  <line x1="16" y1="2" x2="16" y2="5.5" stroke="#F7B37C" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

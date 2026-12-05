@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Hassan Ali</title>
+  <meta name="description" content="Get in touch with Hassan Ali for full-stack, frontend, or AI internships and collaborations." />
+  <meta name="theme-color" content="#4B1015" />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — Hassan Ali" />
+  <meta property="og:description" content="Get in touch with Hassan Ali for full-stack, frontend, or AI internships and collaborations." />
+  <meta property="og:image" content="public/images/hassan.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@144,800,100,1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px 16px;
+    }
+    .contact-row:first-child {
+      border-top: 1px solid var(--border);
+    }
+    .contact-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .contact-value {
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    a.contact-value:hover {
+      color: var(--accent);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #23080B;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(255, 240, 230, 0.45);
+    }
+    .form-status {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px;
+      color: var(--apricot);
+    }
+    .form-status.ok {
+      color: var(--accent);
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">HA</span>
+        <span>Hassan<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <a class="talk-link" href="mailto:hassanalics.x@gmail.com">Let’s Talk ↗</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="mailto:hassanalics.x@gmail.com" class="drawer-talk">Let’s Talk ↗</a>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <p class="eyebrow">Say hello</p>
+      <h1 class="page-title">Got an idea?</h1>
+      <p class="page-lead">
+        Open to frontend, full-stack, and AI engineering internships or project collaborations.
+      </p>
+
+      <hr class="divider" />
+
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <a href="mailto:hassanalics.x@gmail.com" class="contact-value">hassanalics.x@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/hassanAli-x" target="_blank" rel="noopener" class="contact-value">github.com/hassanAli-x</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/hassan-ali-x/" target="_blank" rel="noopener" class="contact-value">linkedin.com/in/hassan-ali-x</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Lahore, Pakistan</span>
+          </div>
+        </div>
+
+        <form id="contactForm" class="card-box">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project or role..."></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Send Message</button>
+            <button type="button" id="copyBtn" class="btn btn-outline">Copy Email</button>
+          </div>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hassan Ali — Lahore, Pakistan</span>
+      <div class="footer-links">
+        <a href="https://github.com/hassanAli-x" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hassan-ali-x/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:hassanalics.x@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js" defer></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const honey = form.querySelector('input[name="_honey"]').value;
+      if (honey) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.className = 'form-status';
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/hassanalics.x@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `Portfolio contact from ${name || 'a visitor'}`,
+          }),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        statusEl.className = 'form-status ok';
+        statusEl.textContent = 'Message sent! Thanks for reaching out.';
+        form.reset();
+      } catch {
+        statusEl.textContent = 'Opening your email client...';
+        const subject = encodeURIComponent(`Portfolio contact from ${name || 'a visitor'}`);
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:hassanalics.x@gmail.com?subject=${subject}&body=${body}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('hassanalics.x@gmail.com');
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
+      } catch {}
+    });
+  </script>
+</body>
+</html>
